@@ -14,8 +14,6 @@ const PHRASES=[
 {"id": "nerozumiyu", "set": "polite", "en": "I don't understand", "uk": "Я не розумію", "say": "yah neh roh-zoo-MEE-yoo", "when": "Say it with a smile.", "tip": ""},
 {"id": "rizdvo", "set": "xmas", "en": "Merry Christmas", "uk": "З Різдвом", "say": "z reez-DVOHM", "when": "Works with everyone.", "tip": "Run the z straight into the r."},
 {"id": "sviat", "set": "xmas", "en": "Happy holidays", "uk": "Веселих свят", "say": "veh-SEH-likh SVYAHT", "when": "A cheerful extra after Merry Christmas.", "tip": "kh is the ch in Scottish “loch”."},
-{"id": "khrystos", "set": "xmas", "en": "Christ is born", "uk": "Христос народився", "say": "khris-TOHS nah-roh-DIV-sya", "when": "The traditional Christmas greeting. You may hear it instead of hello.", "tip": "kh is the ch in Scottish “loch”."},
-{"id": "slavimo", "set": "xmas", "en": "Let us praise Him", "uk": "Славімо Його", "say": "slah-VEE-moh yo-HOH", "when": "The reply when someone says “Khrystos narodyvsia”.", "tip": ""},
 {"id": "dliavas", "set": "xmas", "en": "This is for you", "uk": "Це для вас", "say": "tseh dlya VAHS", "when": "When you hand over a gift.", "tip": "ts is the end of “cats”."},
 {"id": "pryjemno", "set": "family", "en": "Nice to meet you", "uk": "Дуже приємно", "say": "DOO-zheh pri-YEM-noh", "when": "Right after someone tells you their name.", "tip": "zh is the s in “pleasure”."},
 {"id": "zvaty", "set": "family", "en": "My name is …", "uk": "Мене звати", "say": "meh-NEH ZVAH-tih", "when": "Then say your name.", "tip": ""},
