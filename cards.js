@@ -29,7 +29,7 @@ function next(){clearTimeout(timer);if(!R)return;hush();bar();if(!R.q.length)ret
 let now=null; // the phrase the speaker plays
 const ask=t=>`<div class="askrow"><p class="ask">${t}</p><button class="ear" id="kear" aria-label="Hear it in Ukrainian"><svg class="i"><use href="#spk"/></svg></button></div>`;
 $('kmid').addEventListener('click',e=>{if(e.target.closest('#kear')&&now)play(now)});
-const onward=()=>sounding()?timer=setTimeout(onward,150):next(); // let a phrase you tapped finish first
+const onward=(n=0)=>sounding()&&n<20?timer=setTimeout(onward,150,n+1):next(); // let a phrase you tapped finish first, 3 seconds at most
 const draw=(mid,foot='')=>{$('kmid').innerHTML=`<div class="kin">${mid}</div>`;$('kfoot').innerHTML=foot;scrollTo(0,0)};
 const go=(label,fn,cls='main')=>{$('kfoot').innerHTML=`<button class="${cls}" id="kgo">${label}</button>`;$('kgo').onclick=fn};
 const face=c=>`<div class="pic" aria-hidden="true">${c.pic}</div><p class="say">${spans(c.say)}</p><p class="mean">${name(c)}</p><p class="hook">${c.hook}</p>`;
@@ -48,9 +48,12 @@ function choose(c,toMeaning){const o=mix([c,...near(c,3)]);
 function build(c){const want=parts(c),extra=want.length<5?mix([...new Set(ids.flatMap(i=>parts(by[i])))].filter(t=>!want.some(w=>w.toLowerCase()===t.toLowerCase()))).slice(0,2):[];
   const tiles=mix([...want,...extra]),got=[];const t=s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s;
   draw(`${ask('Build it')}<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p><div class="line" id="kline" aria-live="polite"></div><div class="tiles" id="ktiles">${tiles.map((s,i)=>`<button data-t="${i}">${t(s)}</button>`).join('')}</div><p class="ksay" id="ksay" aria-live="polite">Tap the syllables in order.</p>`);
-  let done=false;const paint=()=>{$('kline').innerHTML=got.map((i,k)=>`<button data-u="${k}" aria-label="Remove ${tiles[i]}">${t(tiles[i])}</button>`).join('')||'&nbsp;';for(const b of $('ktiles').children)b.disabled=got.includes(+b.dataset.t)};paint();
+  let done=false;const full=()=>got.length===want.length;
+  go('Check',()=>{if(done||!full())return;done=true;const ok=got.every((i,k)=>tiles[i]===want[k]);$('kfoot').innerHTML='';$('ksay').textContent='';for(const b of $('kmid').querySelectorAll('#kline button,#ktiles button'))b.disabled=true;$('kline').classList.add(ok?'right':'wrong');after(c,ok)});
+  const paint=()=>{$('kline').innerHTML=want.map((_,k)=>k<got.length?`<button data-u="${k}" aria-label="Remove ${tiles[got[k]]}">${t(tiles[got[k]])}</button>`:'<i class="slot"></i>').join('');for(const b of $('ktiles').children)b.disabled=full()||got.includes(+b.dataset.t);
+    $('kgo').disabled=!full();$('ksay').textContent=full()?'Now tap Check.':got.length?`${want.length-got.length} more to go.`:'Tap the syllables in order.'};paint();
   $('kline').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;got.splice(+b.dataset.u,1);paint()};
-  $('ktiles').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||done)return;got.push(+b.dataset.t);paint();if(got.length<want.length)return;done=true;const ok=got.every((i,k)=>tiles[i]===want[k]);$('kline').classList.add(ok?'right':'wrong');after(c,ok)}}
+  $('ktiles').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||done)return;got.push(+b.dataset.t);paint()}}
 
 function recall(c){draw(`${ask('Say it in your head')}<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p>`);
   go('Show me',()=>{draw(`${ask('Did you know it?')}${face(c)}`,'<div class="two"><button class="soft" id="kno">Not yet</button><button class="main" id="kyes">Knew it</button></div>');$('kno').onclick=()=>{mark(c,false);next()};$('kyes').onclick=()=>{mark(c,true);next()}})}
