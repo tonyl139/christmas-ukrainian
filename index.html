@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas Ukrainian</title>
-<meta name="description" content="Learn 25 spoken Ukrainian phrases for a family Christmas. Hear it, say it, get a rating. Works offline.">
+<meta name="description" content="Learn 25 Ukrainian phrases for a family Christmas with reading cards, matching and speaking practice. Works offline.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#b5121b"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#7f0d15">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -20,13 +20,20 @@
 
 <main id="home">
  <header><svg class="cloth" id="cloth1" role="img" aria-label="Embroidered star that fills with stitches as you learn"></svg>
-  <div class="wrap top"><h1>Christmas Ukrainian</h1><p id="tally"></p><p id="off" aria-live="polite">&nbsp;</p><button class="main" id="start"></button></div></header>
+  <div class="wrap top"><h1>Christmas Ukrainian</h1><p id="tally"></p><p id="off" aria-live="polite">&nbsp;</p><button class="main" id="start"></button><p id="nextup"></p></div></header>
  <div class="wrap">
+  <ul class="sets"><li><button id="match"><span><b>Match pairs</b></span><span class="note">1 minute, no sound</span><svg class="i note"><use href="#chev"/></svg></button></li></ul>
+  <h2 class="part">Say it out loud</h2>
   <ul class="sets" id="sets"></ul>
   <button class="quiet" id="quietrow" data-quiet role="switch"><span><b>Quiet mode</b><span class="note">Phrases don’t play by themselves</span></span><i class="sw"></i></button>
   <section class="book"><h2>Phrasebook</h2><p class="note">Tap any phrase to hear it. The syllables in capitals are the loud ones.</p><div id="book"></div><p class="credit" id="credit"></p></section>
  </div>
 </main>
+
+<main id="cards" hidden><div class="wrap screen">
+ <div class="bar"><button data-home aria-label="Back to home"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="kp"></i></div></div>
+ <div class="mid" id="kmid"></div><div id="kfoot"></div>
+</div></main>
 
 <main id="speak" hidden><div class="wrap screen">
  <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="sp"></i></div><span class="count" id="sc"></span><button data-quiet class="qb" aria-label="Quiet mode"><svg class="i"><use href="#spk"/></svg></button></div>
@@ -42,6 +49,6 @@
  <button class="main" id="qnext">Next</button>
 </div></main>
 
-<main id="done" hidden><div class="wrap screen"><svg class="cloth" id="cloth2" aria-hidden="true"></svg><h1 id="dh"></h1><p id="dp"></p><button class="main" id="dgo" style="margin-top:14px"></button><button class="plain" data-home>All sets</button></div></main>
+<main id="done" hidden><div class="wrap screen"><svg class="cloth" id="cloth2" aria-hidden="true"></svg><h1 id="dh"></h1><p id="dp"></p><button class="main" id="dgo" style="margin-top:14px"></button><button class="plain" data-home>Home</button></div></main>
 
-<script src="data/phrases.js"></script><script src="app.js"></script></body></html>
+<script src="data/phrases.js"></script><script src="data/cards.js"></script><script src="cards.js"></script><script src="app.js"></script></body></html>

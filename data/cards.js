@@ -1,0 +1,28 @@
+// Picture and memory hook for each reading card, in the order new cards are taught (most useful first).
+const CARDS=[
+['dyakuyu','💛','It ends in “you”, like “thank you”.'],
+['den','☀️','“Den” means day. One hello for the whole day.','Hello (polite)'],
+['rizdvo','🎄','“Reez-DVOH” is Christmas. The z in front means “with”.'],
+['pryjemno','🤝','“DOO-zheh” means very. The rest means pleasant.'],
+['smachno','😋','Smack your lips: SMAHCH-noh.'],
+['budlaska','🙂','Think “good Alaska”, but with a b.'],
+['tak','✅','Like the “tock” in tick-tock.'],
+['ni','❌','Sounds like “knee”.'],
+['yaksprav','💬','Picture a yak asking how you are.'],
+['dobre','👍','“DOH-breh” is good. You know it from DOH-briy den.'],
+['dliavas','🎁','“Vahs” means you: a vase for you.'],
+['budmo','🥂','Think “booze more”.'],
+['pryvit','👋','Think “pretty sweet”: pri-VEET.','Hi (casual)'],
+['smachnoho','🍽️','Same start as SMAHCH-noh, tasty.'],
+['zapros','🏠','Starts with thank you. “Zah” means for.'],
+['dosyt','✋','“DOH-sit”: enough, I’ll just sit.'],
+['zvaty','🙋','“Meh-NEH” means me. Then add your name.'],
+['vybachte','🙈','VIH, like a phone VIBrating in church. Sorry!'],
+['vechir','🌆','“VEH-cheer” is evening: time for some cheer.'],
+['bye','🚪','“BAH” is in the middle, like “bah-bye”.'],
+['ranok','🌅','“RAHN-koo” is morning: you ran for breakfast.'],
+['nich','🌙','“Neech” is night. They both start with n.'],
+['nerozumiyu','🤷','“Neh” means not. The long word is “I understand”.'],
+['sviat','🎉','“Veh-SEH-likh” means cheerful.'],
+['novyrik','🎆','“Noh-VIHM” is new, like “novel”.']
+].map(([id,pic,hook,label])=>({id,pic,hook,label}));

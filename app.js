@@ -5,8 +5,11 @@ const SETS=[['hello','Hello and goodbye'],['polite','Polite basics'],['xmas','Ch
 const by=Object.fromEntries(PHRASES.map(p=>[p.id,p])),inSet=s=>PHRASES.filter(p=>p.set===s);
 let S={best:{},pos:null};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const said=()=>PHRASES.filter(p=>S.best[p.id]>=2).length,setSaid=s=>inSet(s).filter(p=>S.best[p.id]>=2).length;
+// Learnt = said out loud with 2 stars, or known on the reading cards. This fills the star.
+const said=()=>PHRASES.filter(p=>S.best[p.id]>=2||S.srs?.[p.id]?.b>=3).length,setSaid=s=>inSet(s).filter(p=>S.best[p.id]>=2).length;
 document.addEventListener('touchstart',()=>{},{passive:true});
+
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- embroidery ---------- */
 const C=8,ROWS=31;
@@ -40,17 +43,17 @@ function flipQuiet(){S.quiet=!S.quiet;save();if(S.quiet)player.pause();drawQuiet
 
 /* ---------- screens ---------- */
 let cur=null;
-function show(id){for(const m of['home','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,0);cancelMic()}
+function show(id){for(const m of['home','cards','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,0);cancelMic()}
 const spans=(say,miss=[])=>say.split(' ').map((w,i)=>`<span class="${miss[i]?'miss':''}">${w.split('-').map(s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s).join('-')}</span>`).join(' ');
-function home(){S.pos=null;save();show('home');player.pause();
-  const n=said(),nx=SETS.find(([s])=>setSaid(s)<inSet(s).length);
-  $('tally').textContent=n?`${n} of ${PHRASES.length} phrases said. Each one adds stitches to the star.`:'25 phrases. Hear it, say it, get a rating.';
-  $('start').textContent=nx?`${n?'Continue':'Start'}: ${nx[1]}`:'Mixed listening quiz';$('start').onclick=()=>nx?startSet(nx[0]):startQuiz('all');
+function home(){Cards.stop();S.pos=null;save();show('home');player.pause();
+  const n=said();
+  $('tally').textContent=n?`${n} of ${PHRASES.length} phrases learnt. Each one adds stitches to the star.`:'25 phrases. Read them, match them, remember them.';
+  const c=Cards.status();$('start').textContent=c.label;$('nextup').textContent=c.due||c.fresh===PHRASES.length?'No sound needed. About 3 minutes.':`Next review in ${Cards.when(c.next)}.`;
   $('sets').innerHTML=SETS.map(([s,t])=>{const k=setSaid(s),m=inSet(s).length;return`<li><button data-set="${s}"><span><b>${t}</b></span><span class="note ${k===m?'full':''}">${k===m?'Done':k?`${k} of ${m} said`:`${m} phrases`}</span><svg class="i note"><use href="#chev"/></svg></button></li>`}).join('')+`<li><button data-set="all"><span><b>Mixed listening quiz</b></span><span class="note">10 questions</span><svg class="i note"><use href="#chev"/></svg></button></li>`;
   sew($('cloth1'),n,n)}
 $('book').innerHTML=SETS.map(([s,t])=>`<h3>${t}</h3>`+inSet(s).map(p=>`<button data-play="${p.id}"><span><b>${p.en}</b>${p.say}</span><svg class="i"><use href="#spk"/></svg></button>`).join('')).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.play)play(b.dataset.play+'_f');else if(b.dataset.set)b.dataset.set==='all'?startQuiz('all'):startSet(b.dataset.set);else if('home'in b.dataset)home();else if('quiet'in b.dataset)flipQuiet()});
+  if(b.dataset.play)play(b.dataset.play+'_f');else if(b.dataset.set)b.dataset.set==='all'?startQuiz('all'):startSet(b.dataset.set);else if('home'in b.dataset)home();else if('quiet'in b.dataset)flipQuiet();else if(b.id==='start'){doneFrom=said();Cards.start()}else if(b.id==='match'){doneFrom=said();Cards.match()}});
 
 /* ---------- speaking ---------- */
 function startSet(s,i=0,quiet){doneFrom=quiet?(S.pos?.from??said()):said();cur={set:s,list:inSet(s),i};show('speak');card(quiet)}
@@ -108,7 +111,6 @@ async function record(){const p=cur.list[cur.i];let dead=false,stream,ac,finish;
   ac.createMediaStreamSource(stream).connect(tap);tap.connect(ac.destination)}
 
 /* ---------- listening quiz ---------- */
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let q;function startQuiz(s){if(s==='all')doneFrom=said();q={set:s,list:mix(s==='all'?PHRASES:inSet(s)).slice(0,10),i:0,first:0,tries:{}};q.total=q.list.length;S.pos=null;save();show('quiz');ask()}
 function ask(){const p=q.list[q.i],o=mix([p,...mix([...mix(PHRASES.filter(x=>x.set===p.set&&x!==p)).slice(0,2),...mix(PHRASES.filter(x=>x.set!==p.set))].slice(0,3))]);
   $('qp').style.transform=`scaleX(${q.i/q.list.length})`;$('qc').textContent=`${q.i+1} of ${q.list.length}`;$('ans').innerHTML='';$('qnext').style.visibility='hidden';
@@ -121,7 +123,7 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retur
 $('qnext').onclick=()=>{if(++q.i<q.list.length)ask();else finish()};
 function finish(){player.pause();const all=q.set==='all',n=said(),nx=SETS.find(([s])=>s!==q.set&&setSaid(s)<inSet(s).length);
   $('dh').textContent=n===PHRASES.length?'The star is finished':all?'Quiz done':`${SETS.find(x=>x[0]===q.set)[1]}: done`;
-  $('dp').textContent=`You understood ${q.first} of ${q.total} first time. ${n} of ${PHRASES.length} phrases said.`;
+  $('dp').textContent=`You understood ${q.first} of ${q.total} first time. ${n} of ${PHRASES.length} phrases learnt.`;
   $('dgo').textContent=nx?`Next: ${nx[1]}`:'Mixed listening quiz';$('dgo').onclick=()=>nx?startSet(nx[0]):startQuiz('all');show('done');sew($('cloth2'),doneFrom,n)}
 
 /* Offline copy: say it is saved only once every file really is on the phone. */
@@ -132,6 +134,11 @@ if('serviceWorker'in navigator){(async()=>{try{const home=navigator.standalone==
   off(miss?'Not fully saved for offline. Open it again with internet.':home?'Saved on this phone. Works offline.':'Works offline. Add it to your home screen, then open it there once.')}
   catch{off('Not saved for offline yet. Open it again with internet.')}})()}
 $('credit').textContent=CREDIT;
+
+/* ---------- reading cards (cards.js) ---------- */
+const Cards=makeCards({$,S,save,show,spans,mix,finished(h,t){const n=said(),c=Cards.status();$('dh').textContent=n===PHRASES.length?'The star is finished':h;$('dp').textContent=`${t} ${n} of ${PHRASES.length} phrases learnt.`;
+  $('dgo').textContent=c.due||c.fresh?'Another round':'Match pairs';$('dgo').onclick=()=>{doneFrom=said();c.due||c.fresh?Cards.start():Cards.match()};show('done');sew($('cloth2'),doneFrom,n)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()}); // refresh what is due
 
 /* iOS may close the app in the background: come back to the same phrase. */
 const pos=S.pos;drawQuiet();home();ro.observe($('cloth1'));ro.observe($('cloth2'));

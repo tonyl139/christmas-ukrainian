@@ -4,7 +4,7 @@ Offline web app: 25 spoken Ukrainian phrases for a family Christmas. Hear a phra
 
 Plain JavaScript, no build step.
 
-- `index.html`, `app.css`, `app.js`: the app. `data/phrases.js`: the phrases and credits.
+- `index.html`, `app.css`, `app.js`: the app. `cards.js`: silent reading cards with spaced repetition. `data/cards.js`: their pictures and memory hooks. `data/phrases.js`: the phrases and credits.
 - `audio/`: `<id>.mp3`, `<id>-2.mp3` (second voice, used in the quiz), `<id>-slow.mp3`.
 - `ears/`: the rating. A small speech model turns a recording into sound features and `ears.js` compares them with every phrase. It runs in a worker on the phone; recordings are never uploaded or saved.
 - `sw.js`: offline cache. Bump `CORE` on every release, and `HEAVY` only when `audio/`, `ears/` or `vendor/` change.
