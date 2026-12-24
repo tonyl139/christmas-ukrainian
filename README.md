@@ -1,6 +1,6 @@
 # Christmas Ukrainian
 
-Offline web app: 25 spoken Ukrainian phrases for a family Christmas. Hear a phrase, say it, get 1 to 3 stars, then take a listening quiz. No Cyrillic on screen.
+Offline web app: 26 spoken Ukrainian phrases for a family Christmas. Hear a phrase, say it, get 1 to 3 stars, then take a listening quiz. No Cyrillic on screen.
 
 Plain JavaScript, no build step.
 

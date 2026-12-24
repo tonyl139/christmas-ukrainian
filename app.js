@@ -47,7 +47,7 @@ function show(id){for(const m of['home','cards','speak','quiz','done'])$(m).hidd
 const spans=(say,miss=[])=>say.split(' ').map((w,i)=>`<span class="${miss[i]?'miss':''}">${w.split('-').map(s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s).join('-')}</span>`).join(' ');
 function home(){Cards.stop();S.pos=null;save();show('home');player.pause();
   const n=said();
-  $('tally').textContent=n?`${n} of ${PHRASES.length} phrases learnt. Each one adds stitches to the star.`:'25 phrases. Read them, match them, remember them.';
+  $('tally').textContent=n?`${n} of ${PHRASES.length} phrases learnt. Each one adds stitches to the star.`:`${PHRASES.length} phrases. Read them, match them, remember them.`;
   const c=Cards.status();$('start').textContent=c.label;$('nextup').textContent=c.due||c.fresh===PHRASES.length?'No sound needed. About 4 minutes.':`Next review in ${Cards.when(c.next)}.`;
   $('sets').innerHTML=SETS.map(([s,t])=>{const k=setSaid(s),m=inSet(s).length;return`<li><button data-set="${s}"><span><b>${t}</b></span><span class="note ${k===m?'full':''}">${k===m?'Done':k?`${k} of ${m} said`:`${m} phrases`}</span><svg class="i note"><use href="#chev"/></svg></button></li>`}).join('')+`<li><button data-set="all"><span><b>Mixed listening quiz</b></span><span class="note">10 questions</span><svg class="i note"><use href="#chev"/></svg></button></li>`;
   sew($('cloth1'),n,n)}

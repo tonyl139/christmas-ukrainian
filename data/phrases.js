@@ -16,6 +16,7 @@ const PHRASES=[
 {"id": "sviat", "set": "xmas", "en": "Happy holidays", "uk": "Веселих свят", "say": "veh-SEH-likh SVYAHT", "when": "A cheerful extra after Merry Christmas.", "tip": "kh is the ch in Scottish “loch”."},
 {"id": "novyrik", "set": "xmas", "en": "Happy New Year", "uk": "З Новим роком", "say": "z noh-VIHM ROH-kohm", "when": "From New Year's Eve, or as a goodbye before then.", "tip": "It's “rokom”. The Russian version ends in “godom”."},
 {"id": "dliavas", "set": "xmas", "en": "This is for you", "uk": "Це для вас", "say": "tseh dlya VAHS", "when": "When you hand over a gift.", "tip": "ts is the end of “cats”."},
+{"id": "znovu", "set": "family", "en": "Nice to see you again", "uk": "Приємно знову вас бачити", "say": "pri-YEM-noh ZNOH-voo vahs BAH-chih-tih", "when": "For people you’ve already met.", "tip": ""},
 {"id": "pryjemno", "set": "family", "en": "Nice to meet you", "uk": "Дуже приємно", "say": "DOO-zheh pri-YEM-noh", "when": "Right after someone tells you their name.", "tip": "zh is the s in “pleasure”."},
 {"id": "zvaty", "set": "family", "en": "My name is …", "uk": "Мене звати", "say": "meh-NEH ZVAH-tih", "when": "Then say your name.", "tip": ""},
 {"id": "yaksprav", "set": "family", "en": "How are you?", "uk": "Як справи?", "say": "yahk SPRAH-vih", "when": "", "tip": ""},

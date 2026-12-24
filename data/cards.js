@@ -3,8 +3,9 @@ const CARDS=[
 ['dyakuyu','💛','It ends in “you”, like “thank you”.'],
 ['den','☀️','“Den” means day. One hello for the whole day.','Hello (polite)'],
 ['rizdvo','🎄','“Reez-DVOH” is Christmas. The z in front means “with”.'],
-['pryjemno','🤝','“DOO-zheh” means very. The rest means pleasant.'],
+['znovu','🤗','“ZNOH-voo” means again: here we go, now again.'],
 ['smachno','😋','Smack your lips: SMAHCH-noh.'],
+['pryjemno','🤝','“DOO-zheh” means very. The rest means pleasant.'],
 ['budlaska','🙂','Think “good Alaska”, but with a b.'],
 ['tak','✅','Like the “tock” in tick-tock.'],
 ['ni','❌','Sounds like “knee”.'],
@@ -16,7 +17,6 @@ const CARDS=[
 ['smachnoho','🍽️','Same start as SMAHCH-noh, tasty.'],
 ['zapros','🏠','Starts with thank you. “Zah” means for.'],
 ['dosyt','✋','“DOH-sit”: enough, I’ll just sit.'],
-['zvaty','🙋','“Meh-NEH” means me. Then add your name.'],
 ['vybachte','🙈','VIH, like a phone VIBrating in church. Sorry!'],
 ['vechir','🌆','“VEH-cheer” is evening: time for some cheer.'],
 ['bye','🚪','“BAH” is in the middle, like “bah-bye”.'],
@@ -24,5 +24,6 @@ const CARDS=[
 ['nich','🌙','“Neech” is night. They both start with n.'],
 ['nerozumiyu','🤷','“Neh” means not. The long word is “I understand”.'],
 ['sviat','🎉','“Veh-SEH-likh” means cheerful.'],
-['novyrik','🎆','“Noh-VIHM” is new, like “novel”.']
+['novyrik','🎆','“Noh-VIHM” is new, like “novel”.'],
+['zvaty','🙋','“Meh-NEH” means me. Then add your name.']
 ].map(([id,pic,hook,label])=>({id,pic,hook,label}));
