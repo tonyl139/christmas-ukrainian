@@ -26,3 +26,4 @@ const PHRASES=[
 {"id": "budmo", "set": "table", "en": "Cheers!", "uk": "Будьмо", "say": "BOOD-moh", "when": "When glasses go up.", "tip": ""},
 {"id": "dosyt", "set": "table", "en": "That's enough, thank you", "uk": "Досить, дякую", "say": "DOH-sit DYAH-koo-yoo", "when": "When your plate is being refilled again.", "tip": ""}
 ];
+const CREDIT='Voices: Supertonic 3. “Hello” by Svitlana Churak (Shtooka) and “Hi” by Halia Raptova (Nicolas Vion), native speakers, from Wikimedia Commons, CC BY 3.0 US, trimmed.';
