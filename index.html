@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Christmas Ukrainian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#b5121b"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#7f0d15">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Ukrainian">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151011);--ink:light-dark(#1b1416,#f7f0ee);--mute:light-dark(#6a5d60,#b9aba9);--card:light-dark(#f6f2f1,#241c1d);--line:light-dark(#e6dedc,#3a2f30);--field:light-dark(#b5121b,#7f0d15);--red:light-dark(#b5121b,#ff8079);--btn:light-dark(#b5121b,#c9202a);--ok:light-dark(#1a7440,#74d495);--out:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}h1{font-size:2.125rem;line-height:1.08;letter-spacing:-.02em;font-weight:700}h2{font-size:1.375rem;letter-spacing:-.01em;line-height:1.2}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .12s ease-out,background-color .12s,opacity .12s}
+button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:620px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.main{display:block;width:100%;min-height:54px;padding:12px 20px;border-radius:16px;background:var(--btn);color:#fff;font-weight:600;text-align:center}
+.soft{min-height:48px;padding:10px 18px;border-radius:14px;background:var(--card);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.note{color:var(--mute);font-size:.9375rem}
+#home header{background:var(--field);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.cloth{display:block;width:100%;height:248px}
+.cloth path{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round}.cloth .side{opacity:.5}.cloth .todo{opacity:.24}
+.cloth .new{animation:sew .7s .25s both ease-out}@keyframes sew{from{opacity:0}}
+.top{padding-block:18px 24px}.top p{margin-top:6px;color:#ffe3e0}
+.top #off{font-size:.9375rem}.top .main{margin-top:18px;background:#fff;color:#a30f18}
+.sets{list-style:none;margin:28px 0 0;padding:0}
+.sets button,.book button{display:flex;width:100%;align-items:center;gap:14px;min-height:60px;padding:10px 0;text-align:left;border-bottom:1px solid var(--line)}
+.sets b,.book b{display:block;font-weight:600}.sets span:first-child,.book span:first-child{flex:1}
+.sets .full{color:var(--ok);font-weight:600}
+.book{margin-block:40px calc(40px + env(safe-area-inset-bottom,0px))}.book h3{font-size:1rem;margin:24px 0 4px;color:var(--mute);font-weight:600}
+.book .i{color:var(--red)}
+.screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.bar{display:flex;align-items:center;gap:14px}.bar button{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center}
+.prog{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;border-radius:4px;background:var(--btn);transform-origin:left;transition:transform .3s var(--out)}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:.9375rem}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:12px;text-wrap:balance}
+.en{font-size:1.25rem;color:var(--mute);font-weight:500}
+.say{font-size:clamp(1.9rem,9.5vw,2.75rem);line-height:1.18;letter-spacing:-.015em;font-weight:500;margin:6px 0 12px}
+.say span{display:inline-block;white-space:nowrap}.say em{font-style:normal;font-weight:750;color:var(--red)}
+.say .miss{text-decoration:underline dashed 3px;text-underline-offset:7px}
+.when{max-width:34ch;margin-inline:auto}.tip{max-width:34ch;margin:4px auto 0}
+.hear{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.res{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.res b{font-size:1.1875rem}.res .good{color:var(--ok)}
+.stars{display:flex;gap:4px}.stars svg{width:30px;height:30px;fill:var(--line)}.stars .on{fill:var(--btn);animation:pop .26s both var(--out)}.stars .on:nth-child(2){animation-delay:.07s}.stars .on:nth-child(3){animation-delay:.14s}@keyframes pop{from{transform:scale(.5);opacity:0}}
+.act{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:12px}
+#mic{width:84px;height:84px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;position:relative}
+#mic .i{width:34px;height:34px}#mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--btn);opacity:.28;z-index:-1;transform:scale(calc(1 + var(--lv,0)*.5));transition:transform .09s linear}
+#mic.on{background:var(--ink);color:var(--bg)}#mic.busy{opacity:.55}
+.act .soft{width:100%;padding-inline:8px;white-space:nowrap}.act .go{background:var(--btn);color:#fff}
+.opts{display:grid;gap:10px;margin-top:24px}.opts button{min-height:56px;padding:12px 18px;border-radius:16px;background:var(--card);font-weight:600;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opts .right{background:var(--ok);color:var(--bg)}.opts .wrong{text-decoration:line-through;color:var(--mute)}.opts .off{opacity:.5}
+.big{width:112px;height:112px;border-radius:50%;background:var(--btn);color:#fff;margin:18px auto 0;display:grid;place-items:center}.big .i{width:46px;height:46px}
+.ans{min-height:76px;text-align:center;padding-top:14px}
+#done{background:var(--field);color:#fff}#done .screen{justify-content:center;gap:12px}#done .main{background:#fff;color:#a30f18}#done .plain{min-height:48px;font-weight:600}
+#done p{color:#ffe3e0}#done .cloth{width:100vw;margin-left:calc(50% - 50vw)}
+@media(max-height:620px){.res{min-height:92px}.hear{margin-top:10px}.mid{padding-block:4px}.cloth{height:200px}.opts{gap:8px;margin-top:14px}.opts button{min-height:50px;padding-block:8px}.big{width:80px;height:80px;margin-top:10px}}
+@media(hover:hover) and (pointer:fine){.sets button:hover,.book button:hover{background:var(--card)}.soft:hover,.opts button:not(:disabled):hover{background-color:var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.stars .on{animation:none}button:active{transform:none;opacity:.7}#mic::before{transform:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="micr" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l1.8 5.6L19 5l-2.600 5.200L22 12l-5.600 1.800L19 19l-5.200-2.600L12 22l-1.800-5.600L5 19l2.600-5.200L2 12l5.600-1.800L5 5l5.200 2.600z"/></symbol>
+</defs></svg>
+
+<main id="home">
+ <header><svg class="cloth" id="cloth1" role="img" aria-label="Embroidered star that fills with stitches as you learn"></svg>
+  <div class="wrap top"><h1>Christmas Ukrainian</h1><p id="tally"></p><p id="off" aria-live="polite">&nbsp;</p><button class="main" id="start"></button></div></header>
+ <div class="wrap">
+  <ul class="sets" id="sets"></ul>
+  <section class="book"><h2>Phrasebook</h2><p class="note">Tap any phrase to hear it. The syllables in capitals are the loud ones.</p><div id="book"></div></section>
+ </div>
+</main>
+
+<main id="speak" hidden><div class="wrap screen">
+ <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="sp"></i></div><span class="count" id="sc"></span></div>
+ <div class="mid"><p class="en" id="en"></p><p class="say" id="say"></p><p class="when" id="when"></p><p class="tip note" id="tip"></p>
+  <div class="hear"><button class="soft" id="play"><svg class="i"><use href="#spk"/></svg>Listen</button><button class="soft" id="slow">Slower</button></div></div>
+ <div class="res" id="res" aria-live="polite"></div>
+ <div class="act"><button class="soft" id="mine" hidden>Hear me</button><span id="gap"></span><button id="mic" aria-label="Record yourself"><svg class="i"><use id="micuse" href="#micr"/></svg></button><button class="soft" id="next">Skip</button></div>
+</div></main>
+
+<main id="quiz" hidden><div class="wrap screen">
+ <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="qp"></i></div><span class="count" id="qc"></span></div>
+ <div class="mid"><h2>What did you hear?</h2><button class="big" id="again" aria-label="Play it again"><svg class="i"><use href="#spk"/></svg></button><div class="opts" id="opts"></div><div class="ans" id="ans" aria-live="polite"></div></div>
+ <button class="main" id="qnext">Next</button>
+</div></main>
+
+<main id="done" hidden><div class="wrap screen"><svg class="cloth" id="cloth2" aria-hidden="true"></svg><h1 id="dh"></h1><p id="dp"></p><button class="main" id="dgo" style="margin-top:14px"></button><button class="plain" data-home>All sets</button></div></main>
+
+<script src="phrases.js"></script><script src="match.js"></script><script src="audio.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='ukr-xmas.v1';
+const SETS=[['hello','Hello and goodbye'],['polite','Polite basics'],['xmas','Christmas'],['family','Meeting the family'],['table','At the table']];
+const by=Object.fromEntries(PHRASES.map(p=>[p.id,p])),inSet=s=>PHRASES.filter(p=>p.set===s);
+let S={best:{},pos:null};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const said=()=>PHRASES.filter(p=>S.best[p.id]>=2).length,setSaid=s=>inSet(s).filter(p=>S.best[p.id]>=2).length;
+document.addEventListener('touchstart',()=>{},{passive:true});
+
+/* ---------- embroidery ---------- */
+const C=8,ROWS=31;
+function cells(w){const cols=Math.ceil(w/C/2)*2+1,mid=cols>>1,side=[],star=[];
+  for(let j=0;j<ROWS;j++)for(let i=0;i<cols;i++){const x=Math.abs(i-mid),y=Math.abs(j-15);
+    if(y>=13){if(y===15||(y===14&&i%2===mid%2))side.push([i,j]);continue}
+    const a=Math.max(x,y),b=Math.min(x,y);
+    if(x<=10){if(y<=10&&b>=1&&b<=5&&a>b&&a<=b+5)star.push([i,j,a+b*.4]);continue}
+    const p=(x-11)%22,d=Math.abs(p-7)+y,e=Math.abs(p-18)+Math.abs(y-6);
+    if((d<=6&&d!==4&&d!==3)||(e<=3&&e!==1))side.push([i,j])}
+  star.sort((p,q)=>p[2]-q[2]);return{side,star,cols}}
+const st=l=>l.map(([i,j])=>`M${i*C+2} ${j*C+2}l4 4m0-4l-4 4`).join('');
+function sew(el,from,to){const w=el.clientWidth;if(!w)return;const h=el.clientHeight,s=h/(ROWS*C),{side,star,cols}=cells(w/s),n=k=>Math.round(star.length*k/PHRASES.length);
+  el.innerHTML=`<g transform="translate(${w/2} 0) scale(${s}) translate(${-cols*C/2} 0)"><path class="side" d="${st(side)}"/><path class="todo" d="${st(star.slice(n(to)))}"/><path d="${st(star.slice(0,n(from)))}"/><path class="new" d="${st(star.slice(n(from),n(to)))}"/></g>`}
+let doneFrom=0;const ro=new ResizeObserver(()=>{sew($('cloth1'),said(),said());sew($('cloth2'),doneFrom,said())});
+
+/* ---------- sound ---------- */
+const url={},player=new Audio();
+const blobOf=k=>{const b=atob(CLIPS[k]);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const play=(k,src)=>{player.pause();player.src=src||(url[k]??=URL.createObjectURL(new Blob([blobOf(k)],{type:'audio/mpeg'})));player.play().catch(()=>{})};
+
+/* ---------- screens ---------- */
+let cur=null;
+function show(id){for(const m of['home','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,0);cancelMic()}
+const spans=(say,miss=[])=>say.split(' ').map((w,i)=>`<span class="${miss[i]?'miss':''}">${w.split('-').map(s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s).join('-')}</span>`).join(' ');
+function home(){S.pos=null;save();show('home');player.pause();
+  const n=said(),nx=SETS.find(([s])=>setSaid(s)<inSet(s).length);
+  $('tally').textContent=n?`${n} of ${PHRASES.length} phrases said. Each one adds stitches to the star.`:'26 phrases. Hear it, say it, get a rating.';
+  $('start').textContent=nx?`${n?'Continue':'Start'}: ${nx[1]}`:'Mixed listening quiz';$('start').onclick=()=>nx?startSet(nx[0]):startQuiz('all');
+  $('sets').innerHTML=SETS.map(([s,t])=>{const k=setSaid(s),m=inSet(s).length;return`<li><button data-set="${s}"><span><b>${t}</b></span><span class="note ${k===m?'full':''}">${k===m?'Done':k?`${k} of ${m} said`:`${m} phrases`}</span><svg class="i note"><use href="#chev"/></svg></button></li>`}).join('')+`<li><button data-set="all"><span><b>Mixed listening quiz</b></span><span class="note">10 questions</span><svg class="i note"><use href="#chev"/></svg></button></li>`;
+  sew($('cloth1'),n,n)}
+$('book').innerHTML=SETS.map(([s,t])=>`<h3>${t}</h3>`+inSet(s).map(p=>`<button data-play="${p.id}"><span><b>${p.en}</b>${p.say}</span><svg class="i"><use href="#spk"/></svg></button>`).join('')).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.play)play(b.dataset.play+'_f');else if(b.dataset.set)b.dataset.set==='all'?startQuiz('all'):startSet(b.dataset.set);else if('home'in b.dataset)home()});
+
+/* ---------- speaking ---------- */
+function startSet(s,i=0,quiet){doneFrom=quiet?(S.pos?.from??said()):said();cur={set:s,list:inSet(s),i};show('speak');card(quiet)}
+function card(quiet){const p=cur.list[cur.i];cancelMic();S.pos={set:cur.set,i:cur.i,from:doneFrom,t:Date.now()};save();
+  $('en').textContent=p.en;$('say').innerHTML=spans(p.say);$('when').textContent=p.when;$('tip').textContent=p.tip;
+  $('sp').style.transform=`scaleX(${cur.i/cur.list.length})`;$('sc').textContent=`${cur.i+1} of ${cur.list.length}`;
+  mineURL=null;$('mine').hidden=true;$('gap').hidden=false;setNext(false);idle();if(!quiet)play(p.id+'_f')}
+const setNext=ok=>{$('next').textContent=ok?'Next':'Skip';$('next').classList.toggle('go',ok)};
+const msg=(b,t='',c='')=>{$('res').innerHTML='';if(b){const e=document.createElement('b');e.textContent=b;e.className=c;$('res').append(e)}if(t){const e=document.createElement('span');e.className='note';e.textContent=t;$('res').append(e)}};
+const idle=()=>blocked?selfCheck():msg('','Listen, then tap the mic and say it.');
+$('play').onclick=()=>{cancelMic();play(cur.list[cur.i].id+'_f')};$('slow').onclick=()=>{cancelMic();play(cur.list[cur.i].id+'_s')};
+$('next').onclick=()=>{if(++cur.i<cur.list.length)card();else startQuiz(cur.set)};
+$('mine').onclick=()=>mineURL&&play('',mineURL);
+function rate(stars,detail,miss){const p=cur.list[cur.i];S.best[p.id]=Math.max(S.best[p.id]||0,stars);save();
+  const t=['','Not quite. Listen and try again','Close. They would understand you','Great, that sounds right'][stars];
+  msg(t,detail,stars===3?'good':'');const d=document.createElement('div');d.className='stars';d.setAttribute('role','img');d.setAttribute('aria-label',`${stars} of 3 stars`);
+  d.innerHTML=[1,2,3].map(k=>`<svg class="${k<=stars?'on':''}"><use href="#star"/></svg>`).join('');$('res').prepend(d);
+  $('say').innerHTML=spans(p.say,miss);setNext(stars>1);
+  $('mine').hidden=!mineURL;$('gap').hidden=!!mineURL}
+
+/* Two ways to rate: the browser's speech recognition (uk-UA) when it runs, else sound matching on the device. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let mode=SR&&!APP&&navigator.onLine!==false?'sr':'rec',live=null,blocked=false,mineURL=null;
+const ui=s=>{$('mic').classList.toggle('on',s==='on');$('mic').classList.toggle('busy',s==='busy');$('micuse').setAttribute('href',s==='on'?'#stop':'#micr');$('mic').setAttribute('aria-label',s==='on'?'Stop recording':'Record yourself');if(s!=='on')$('mic').style.setProperty('--lv',0)};
+function cancelMic(){const l=live;live=null;l?.cancel();ui('')}
+$('mic').onclick=()=>{if(live)return live.stop();player.pause();if(blocked)return selfCheck();mode==='sr'&&navigator.onLine!==false?listen():record()};
+function selfCheck(){$('mic').style.visibility='hidden';msg('The mic is blocked here','Close the app, open it again and allow the mic. Or say it aloud now:');
+  const b=document.createElement('button');b.className='soft';b.textContent='I said it';b.onclick=()=>{const p=cur.list[cur.i];S.best[p.id]=Math.max(S.best[p.id]||0,2);save();setNext(true);msg('Counted','Compare yourself with Listen, then go on.')};$('res').append(b)}
+
+const clean=t=>t.toLowerCase().normalize('NFC').replace(/[’'ʼ`]/g,'').replace(/[^\p{L} ]/gu,' ').replace(/ +/g,' ').trim();
+// Edits needed to turn target a into b, or into any stretch of b when loose.
+function edits(a,b,loose){let P=Array.from({length:b.length+1},(_,j)=>loose?0:j);for(let i=1;i<=a.length;i++){const L=[i];for(let j=1;j<=b.length;j++)L[j]=Math.min(P[j-1]+(a[i-1]!==b[j-1]),P[j]+1,L[j-1]+1);P=L}return loose?Math.min(...P):P[b.length]}
+const like=(a,b,loose)=>Math.max(0,1-edits(a,b,loose)/a.length);
+const LAT={а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ye',ж:'zh',з:'z',и:'y',і:'i',ї:'yi',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'yu',я:'ya',ы:'y',э:'e',ё:'yo',ъ:''};
+const latin=t=>[...t].map(c=>LAT[c]??c).join('');
+function judge(target,alts){const t=clean(target),tight=t.replace(/ /g,''),loose=tight.length>4;let best={s:-1,h:''};
+  for(const a of alts){const h=clean(a),s=like(tight,h.replace(/ /g,''),loose);if(s>best.s)best={s,h}}
+  const hs=best.h.replace(/ /g,''),miss=t.split(' ').map(w=>like(w,hs,true)<.65);
+  return{stars:best.s>=.85?3:best.s>=.6?2:1,heard:latin(best.h),miss}}
+
+function listen(){const r=new SR(),p=cur.list[cur.i];let alts=[],err='',begun=false;r.lang='uk-UA';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+  const me=live={stop(){ui('busy');try{r.stop()}catch{}clearTimeout(cap);cap=setTimeout(end,1500)},cancel(){clearTimeout(cap);clearTimeout(boot);r.onend=r.onerror=r.onresult=null;try{r.abort()}catch{}}};
+  const toRec=t=>{mode='rec';loadRefs();msg('Tap the mic once more',t)};
+  const end=()=>{if(live!==me)return;live=null;me.cancel();ui('');
+    if(alts.length){if(!alts.some(a=>/[а-яіїєґ]/i.test(a)))return toRec('Ukrainian speech isn’t recognised here, so I’ll compare the sound instead.');const j=judge(p.uk,alts);return rate(j.stars,`I heard: ${j.heard}`,j.stars<3?j.miss:[])}
+    if(err==='no-speech'||!err)return msg('Didn’t catch that','Tap the mic and speak straight away.');
+    if(err==='audio-capture')return msg('No microphone found','');
+    toRec(/allowed/.test(err)?'Allow the microphone if you’re asked.':'I’ll compare the sound instead.')};
+  let cap,boot=setTimeout(()=>{if(!begun){err='hung';end()}},15000);
+  r.onstart=()=>{begun=true;ui('on');msg('Listening…',p.id==='zvaty'?'Say it, then your name.':'');$('mic').style.setProperty('--lv',.4);cap=setTimeout(()=>me.stop(),7000)};
+  r.onresult=e=>{alts=[];for(const a of e.results[0])alts.push(a.transcript);if(e.results.length>1)alts.unshift([...e.results].map(x=>x[0].transcript).join(' '))};
+  r.onerror=e=>{err=e.error;if(err==='aborted'&&!alts.length)err='no-speech'};r.onend=end;ui('busy');
+  try{r.start()}catch{err='failed';end()}}
+
+async function decode(buf){let c;try{c=new OfflineAudioContext(1,1,16000)}catch{c=new OfflineAudioContext(1,1,44100)}const b=await c.decodeAudioData(buf);return Match.prep(b.getChannelData(0),b.sampleRate)}
+let refsP;const loadRefs=()=>refsP??=(async()=>{const R={};for(const k in CLIPS){const id=k.split('_')[0],f=await decode(blobOf(k).buffer);if(f)(R[id]??=[]).push(f);await new Promise(r=>setTimeout(r))}return R})().catch(e=>{refsP=null;throw e});
+async function record(){const p=cur.list[cur.i];let dead=false,stream,ac,mr,tm;const me=live={stop(){if(mr?.state==='recording'){ui('busy');mr.stop()}},cancel(){dead=true;clearInterval(tm);if(mr?.state==='recording')mr.stop();off()}};
+  const off=()=>{clearInterval(tm);stream?.getTracks().forEach(t=>t.stop());ac?.close().catch(()=>{});ac=null};
+  ui('busy');
+  try{ac=new(window.AudioContext||window.webkitAudioContext)();stream=await navigator.mediaDevices.getUserMedia({audio:true});if(dead)return off();mr=new MediaRecorder(stream)}
+  catch(e){off();if(dead)return;live=null;ui('');if(e.name==='NotFoundError')return msg('No microphone found','');blocked=true;return selfCheck()}
+  const an=ac.createAnalyser(),d=new Float32Array(an.fftSize=1024),t0=performance.now(),bits=[];ac.resume().catch(()=>{});ac.createMediaStreamSource(stream).connect(an);let spoke=0,floor=1;
+  tm=setInterval(()=>{an.getFloatTimeDomainData(d);const v=Math.sqrt(d.reduce((s,x)=>s+x*x,0)/d.length),now=performance.now();if(v>0)floor=Math.min(floor,v);$('mic').style.setProperty('--lv',Math.min(1,v*9).toFixed(2));
+    if(v>Math.max(.015,floor*4))spoke=now;if((spoke&&now-spoke>1000)||now-t0>6000)me.stop()},60);
+  mr.ondataavailable=e=>bits.push(e.data);
+  mr.onstop=async()=>{off();if(dead)return;ui('busy');msg('Checking…');const blob=new Blob(bits,{type:mr.mimeType});
+    try{const[f,R]=await Promise.all([blob.arrayBuffer().then(decode),loadRefs()]);if(live!==me)return;live=null;ui('');
+      if(!f)return msg('Didn’t catch that','Hold the phone closer and speak straight away.');
+      if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(blob);const r=Match.score(f,R,p.id);
+      rate(r.rank===0&&r.z>=1.6?3:r.rank<=2&&r.z>=.9?2:1,'Rough sound match. Tap Hear me to compare.')}
+    catch{if(live!==me)return;live=null;ui('');msg('That recording didn’t work','Tap the mic to try again.')}};
+  mr.start();ui('on');msg('Listening…','It stops when you stop.')}
+
+/* ---------- listening quiz ---------- */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let q;function startQuiz(s){if(s==='all')doneFrom=said();q={set:s,list:mix(s==='all'?PHRASES:inSet(s)).slice(0,10),i:0,first:0,tries:{}};q.total=q.list.length;S.pos=null;save();show('quiz');ask()}
+function ask(){const p=q.list[q.i],o=mix([p,...mix([...mix(PHRASES.filter(x=>x.set===p.set&&x!==p)).slice(0,2),...mix(PHRASES.filter(x=>x.set!==p.set))].slice(0,3))]);
+  $('qp').style.transform=`scaleX(${q.i/q.list.length})`;$('qc').textContent=`${q.i+1} of ${q.list.length}`;$('ans').innerHTML='';$('qnext').style.visibility='hidden';
+  $('opts').innerHTML=o.map(x=>`<button data-o="${x.id}">${x.en}</button>`).join('');voice=p.id+(q.tries[p.id]?'_s':'_m');play(voice)}
+let voice='';$('again').onclick=()=>play(voice);
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const p=q.list[q.i],ok=b.dataset.o===p.id;
+  for(const x of $('opts').children){x.disabled=true;x.classList.add(x.dataset.o===p.id?'right':x===b?'wrong':'off')}
+  if(ok){if(!q.tries[p.id])q.first++}else{if(!q.tries[p.id])q.list.push(p);play(p.id+'_s')}q.tries[p.id]=(q.tries[p.id]||0)+1;
+  $('ans').innerHTML=`<b>${p.say}</b><br><span class="note">${ok?'Right.':q.tries[p.id]>1?'That was it, slowly.':'You’ll hear this one again.'}</span>`;$('qp').style.transform=`scaleX(${(q.i+1)/q.list.length})`;$('qnext').style.visibility=''};
+$('qnext').onclick=()=>{if(++q.i<q.list.length)ask();else finish()};
+function finish(){player.pause();const all=q.set==='all',n=said(),nx=SETS.find(([s])=>s!==q.set&&setSaid(s)<inSet(s).length);
+  $('dh').textContent=n===PHRASES.length?'The star is finished':all?'Quiz done':`${SETS.find(x=>x[0]===q.set)[1]}: done`;
+  $('dp').textContent=`You understood ${q.first} of ${q.total} first time. ${n} of ${PHRASES.length} phrases said.`;
+  $('dgo').textContent=nx?`Next: ${nx[1]}`:'Mixed listening quiz';$('dgo').onclick=()=>nx?startSet(nx[0]):startQuiz('all');show('done');sew($('cloth2'),doneFrom,n)}
+
+/* Offline copy: say it is saved only once every file really is in the cache. */
+if('serviceWorker'in navigator){(async()=>{try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const need=['index.html','phrases.js','match.js','audio.js'],have=await Promise.all(need.map(f=>caches.match(f)));
+  if(have.every(Boolean))$('off').textContent=APP?'Saved on this phone. Works offline.':'Works offline. Add it to your home screen, then open it there once.'}
+  catch{$('off').textContent='Not saved for offline yet. Open it again with internet.'}})()}
+
+/* iOS may close the app in the background: come back to the same phrase. */
+const pos=S.pos;home();ro.observe($('cloth1'));ro.observe($('cloth2'));
+if(pos&&Date.now()-pos.t<36e5*3&&inSet(pos.set)[pos.i]){S.pos=pos;startSet(pos.set,pos.i,true)}
+}
+</script></body></html>
