@@ -3,9 +3,10 @@
    Each phrase climbs: meet it > word to meaning > meaning to word > build it from syllables > recall it.
    S.srs[id] = {b: step, d: when it is due (ms)}. */
 const makeCards=({$,S,save,show,spans,mix,finished})=>{
-const MIN=6e4,GAP=[0,0,0,10,60,240,1440,4320,10080].map(m=>m*MIN); // step 3 = 10 minutes, then 1 h, 4 h, 1 day, 3 days, 7 days
+const MIN=6e4,GAP=[0,0,0,5,15,40,90,1440,4320,10080].map(m=>m*MIN); // step 3 = 5 minutes, then 15, 40, 90 (learn it all in one afternoon), then 1, 3, 7 days
 const by=Object.fromEntries(CARDS.map(c=>[c.id,{...PHRASES.find(p=>p.id===c.id),...c}])),ids=CARDS.map(c=>c.id);
 S.srs??={};const srs=S.srs,name=c=>c.label||c.en,step=id=>srs[id]?.b||0;
+for(const id in srs)if(srs[id].b>=3)srs[id].d=Math.min(srs[id].d,Date.now()+GAP[srs[id].b]); // cards saved with older, longer gaps
 const parts=c=>c.say.split(' ').flatMap(w=>w.split('-'));
 const due=()=>ids.filter(id=>step(id)&&srs[id].d<=Date.now()).sort((a,b)=>step(a)-step(b)||srs[a].d-srs[b].d),fresh=()=>ids.filter(id=>!step(id));
 const known=id=>step(id)>=3;
@@ -15,10 +16,10 @@ let R=null,timer=0;
 const stop=()=>{clearTimeout(timer);R=null};
 
 function status(){const d=due().length,f=fresh().length,next=Math.min(...ids.filter(step).map(i=>srs[i].d));
-  return{known:ids.filter(known),due:d,fresh:f,label:d&&f?`Cards: ${d} to review, ${Math.min(f,d>5?3:5)} new`:d?`Cards: ${d} to review`:f?`${f===ids.length?'Start':'Continue'} cards: ${Math.min(5,f)} new`:'Practise cards early',next}}
+  return{known:ids.filter(known),due:d,fresh:f,label:d&&f?`Cards: ${d} to review, ${Math.min(5,f)} new`:d?`Cards: ${d} to review`:f?`${f===ids.length?'Start':'Continue'} cards: ${Math.min(5,f)} new`:'Practise cards early',next}}
 const when=t=>{const m=Math.max(1,Math.round((t-Date.now())/MIN));return m<60?`${m} minute${m>1?'s':''}`:m<1440?`${Math.round(m/60)} hour${Math.round(m/60)>1?'s':''}`:`${Math.round(m/1440)} day${Math.round(m/1440)>1?'s':''}`};
 
-function start(){let d=due().slice(0,8),f=fresh().slice(0,d.length>5?3:5);if(!d.length&&!f.length)d=[...ids].sort((a,b)=>srs[a].d-srs[b].d).slice(0,8);
+function start(){let f=fresh().slice(0,5),d=due().slice(0,f.length?6:10);if(!d.length&&!f.length)d=[...ids].sort((a,b)=>step(a)-step(b)||srs[a].d-srs[b].d).slice(0,10);
   const q=[];while(d.length||f.length){if(d.length)q.push(d.shift());if(f.length)q.push(f.shift())}
   R={q,ids:[...q],n:0,right:0,asked:0,fresh:q.filter(i=>!step(i)).length,bar:0};show('cards');next()}
 const left=()=>R.q.reduce((s,id)=>s+Math.max(1,3-step(id)),0);

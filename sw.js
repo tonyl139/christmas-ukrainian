@@ -1,5 +1,5 @@
 // Offline cache. Bump CORE on every release. Bump HEAVY only when audio, the speech model or vendor files change (about 25 MB).
-const CORE='cu-v6',HEAVY='cu-heavy-1';
+const CORE='cu-v7',HEAVY='cu-heavy-1';
 const heavy=f=>/^(audio|ears|vendor)\//.test(f);
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const files=await(await fetch('files.json',{cache:'reload'})).json(),core=await caches.open(CORE),big=await caches.open(HEAVY);

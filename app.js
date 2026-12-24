@@ -48,7 +48,7 @@ const spans=(say,miss=[])=>say.split(' ').map((w,i)=>`<span class="${miss[i]?'mi
 function home(){Cards.stop();S.pos=null;save();show('home');player.pause();
   const n=said();
   $('tally').textContent=n?`${n} of ${PHRASES.length} phrases learnt. Each one adds stitches to the star.`:'25 phrases. Read them, match them, remember them.';
-  const c=Cards.status();$('start').textContent=c.label;$('nextup').textContent=c.due||c.fresh===PHRASES.length?'No sound needed. About 3 minutes.':`Next review in ${Cards.when(c.next)}.`;
+  const c=Cards.status();$('start').textContent=c.label;$('nextup').textContent=c.due||c.fresh===PHRASES.length?'No sound needed. About 4 minutes.':`Next review in ${Cards.when(c.next)}.`;
   $('sets').innerHTML=SETS.map(([s,t])=>{const k=setSaid(s),m=inSet(s).length;return`<li><button data-set="${s}"><span><b>${t}</b></span><span class="note ${k===m?'full':''}">${k===m?'Done':k?`${k} of ${m} said`:`${m} phrases`}</span><svg class="i note"><use href="#chev"/></svg></button></li>`}).join('')+`<li><button data-set="all"><span><b>Mixed listening quiz</b></span><span class="note">10 questions</span><svg class="i note"><use href="#chev"/></svg></button></li>`;
   sew($('cloth1'),n,n)}
 $('book').innerHTML=SETS.map(([s,t])=>`<h3>${t}</h3>`+inSet(s).map(p=>`<button data-play="${p.id}"><span><b>${p.en}</b>${p.say}</span><svg class="i"><use href="#spk"/></svg></button>`).join('')).join('');
