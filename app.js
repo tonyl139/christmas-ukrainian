@@ -136,7 +136,7 @@ if('serviceWorker'in navigator){(async()=>{try{const home=navigator.standalone==
 $('credit').textContent=CREDIT;
 
 /* ---------- reading cards (cards.js) ---------- */
-const Cards=makeCards({$,S,save,show,spans,mix,finished(h,t){const n=said(),c=Cards.status();$('dh').textContent=n===PHRASES.length?'The star is finished':h;$('dp').textContent=`${t} ${n} of ${PHRASES.length} phrases learnt.`;
+const Cards=makeCards({$,S,save,show,spans,mix,play:id=>play(id+'_f'),sounding:()=>!player.paused&&!player.ended,hush:()=>player.pause(),finished(h,t){const n=said(),c=Cards.status();$('dh').textContent=n===PHRASES.length?'The star is finished':h;$('dp').textContent=`${t} ${n} of ${PHRASES.length} phrases learnt.`;
   $('dgo').textContent=c.due||c.fresh?'Another round':'Match pairs';$('dgo').onclick=()=>{doneFrom=said();c.due||c.fresh?Cards.start():Cards.match()};show('done');sew($('cloth2'),doneFrom,n)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()}); // refresh what is due
 

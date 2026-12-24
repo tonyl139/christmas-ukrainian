@@ -1,8 +1,8 @@
 'use strict';
-/* Silent reading cards with spaced repetition. No sound anywhere in here.
+/* Silent reading cards with spaced repetition. Nothing plays by itself: the speaker on each card plays its phrase when tapped.
    Each phrase climbs: meet it > word to meaning > meaning to word > build it from syllables > recall it.
    S.srs[id] = {b: step, d: when it is due (ms)}. */
-const makeCards=({$,S,save,show,spans,mix,finished})=>{
+const makeCards=({$,S,save,show,spans,mix,play,sounding,hush,finished})=>{
 const MIN=6e4,GAP=[0,0,0,5,15,40,90,1440,4320,10080].map(m=>m*MIN); // step 3 = 5 minutes, then 15, 40, 90 (learn it all in one afternoon), then 1, 3, 7 days
 const by=Object.fromEntries(CARDS.map(c=>[c.id,{...PHRASES.find(p=>p.id===c.id),...c}])),ids=CARDS.map(c=>c.id);
 S.srs??={};const srs=S.srs,name=c=>c.label||c.en,step=id=>srs[id]?.b||0;
@@ -24,37 +24,41 @@ function start(){let f=fresh().slice(0,5),d=due().slice(0,f.length?6:10);if(!d.l
   R={q,ids:[...q],n:0,right:0,asked:0,fresh:q.filter(i=>!step(i)).length,bar:0};show('cards');next()}
 const left=()=>R.q.reduce((s,id)=>s+Math.max(1,3-step(id)),0);
 function bar(){R.bar=Math.max(R.bar,R.n/(R.n+left()+1));$('kp').style.transform=`scaleX(${R.bar})`}
-function next(){clearTimeout(timer);if(!R)return;bar();if(!R.q.length)return board(mix(R.ids).slice(0,5),end);
-  const c=by[R.q[0]],b=step(c.id);b===0?meet(c):b===1?choose(c,true):b===2?choose(c,false):b%2&&parts(c).length>2?build(c):recall(c)}
+function next(){clearTimeout(timer);if(!R)return;hush();bar();if(!R.q.length)return board(mix(R.ids).slice(0,5),end);
+  const c=by[R.q[0]],b=step(c.id);now=c.id;b===0?meet(c):b===1?choose(c,true):b===2?choose(c,false):b%2&&parts(c).length>2?build(c):recall(c)}
+let now=null; // the phrase the speaker plays
+const ask=t=>`<div class="askrow"><p class="ask">${t}</p><button class="ear" id="kear" aria-label="Hear it in Ukrainian"><svg class="i"><use href="#spk"/></svg></button></div>`;
+$('kmid').addEventListener('click',e=>{if(e.target.closest('#kear')&&now)play(now)});
+const onward=()=>sounding()?timer=setTimeout(onward,150):next(); // let a phrase you tapped finish first
 const draw=(mid,foot='')=>{$('kmid').innerHTML=`<div class="kin">${mid}</div>`;$('kfoot').innerHTML=foot;scrollTo(0,0)};
 const go=(label,fn,cls='main')=>{$('kfoot').innerHTML=`<button class="${cls}" id="kgo">${label}</button>`;$('kgo').onclick=fn};
 const face=c=>`<div class="pic" aria-hidden="true">${c.pic}</div><p class="say">${spans(c.say)}</p><p class="mean">${name(c)}</p><p class="hook">${c.hook}</p>`;
 const again=(id,at)=>R.q.splice(Math.min(at,R.q.length),0,id);
 
-function meet(c){draw(`<p class="ask">New phrase</p>${face(c)}`);go('Got it',()=>{R.q.shift();R.n++;srs[c.id]={b:1,d:Date.now()};save();again(c.id,2);next()})}
+function meet(c){draw(`${ask('New phrase')}${face(c)}`);go('Got it',()=>{R.q.shift();R.n++;srs[c.id]={b:1,d:Date.now()};save();again(c.id,2);next()})}
 function mark(c,ok){const id=c.id,b=step(id);R.q.shift();R.asked++;R.n++;if(ok)R.right++;
   const nb=ok?Math.min(b+1,GAP.length-1):b>=3?2:1;srs[id]={b:nb,d:Date.now()+(ok?GAP[nb]:0)};save();if(nb<3)again(id,ok?3:2);bar()}
 // Right: carry on by itself. Wrong: show the whole card, and it returns two cards later.
-function after(c,ok){mark(c,ok);if(ok){$('ksay').innerHTML='<b class="good">Right</b>';timer=setTimeout(next,750)}else timer=setTimeout(()=>{draw(`<p class="ask">Not quite. It’s this one:</p>${face(c)}`);go('Next',next)},900)}
+function after(c,ok){mark(c,ok);if(ok){$('ksay').innerHTML='<b class="good">Right</b>';timer=setTimeout(onward,750)}else timer=setTimeout(()=>{draw(`${ask('Not quite. It’s this one:')}${face(c)}`);go('Next',next)},900)}
 
 function choose(c,toMeaning){const o=mix([c,...near(c,3)]);
-  draw(`<p class="ask">${toMeaning?'What does it mean?':'How do you say it?'}</p>${toMeaning?`<p class="say">${spans(c.say)}</p>`:`<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p>`}<div class="opts" id="kopts">${o.map(x=>`<button data-k="${x.id}"><span>${toMeaning?name(x):spans(x.say)}</span></button>`).join('')}</div><p class="ksay" id="ksay" aria-live="polite"></p>`);
+  draw(`${ask(`${toMeaning?'What does it mean?':'How do you say it?'}`)}${toMeaning?`<p class="say">${spans(c.say)}</p>`:`<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p>`}<div class="opts" id="kopts">${o.map(x=>`<button data-k="${x.id}"><span>${toMeaning?name(x):spans(x.say)}</span></button>`).join('')}</div><p class="ksay" id="ksay" aria-live="polite"></p>`);
   $('kopts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.k===c.id;for(const x of $('kopts').children){x.disabled=true;x.classList.add(x.dataset.k===c.id?'right':x===b?'wrong':'off')}after(c,ok)}}
 
 function build(c){const want=parts(c),extra=want.length<5?mix([...new Set(ids.flatMap(i=>parts(by[i])))].filter(t=>!want.some(w=>w.toLowerCase()===t.toLowerCase()))).slice(0,2):[];
   const tiles=mix([...want,...extra]),got=[];const t=s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s;
-  draw(`<p class="ask">Build it</p><div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p><div class="line" id="kline" aria-live="polite"></div><div class="tiles" id="ktiles">${tiles.map((s,i)=>`<button data-t="${i}">${t(s)}</button>`).join('')}</div><p class="ksay" id="ksay" aria-live="polite">Tap the syllables in order.</p>`);
+  draw(`${ask('Build it')}<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p><div class="line" id="kline" aria-live="polite"></div><div class="tiles" id="ktiles">${tiles.map((s,i)=>`<button data-t="${i}">${t(s)}</button>`).join('')}</div><p class="ksay" id="ksay" aria-live="polite">Tap the syllables in order.</p>`);
   let done=false;const paint=()=>{$('kline').innerHTML=got.map((i,k)=>`<button data-u="${k}" aria-label="Remove ${tiles[i]}">${t(tiles[i])}</button>`).join('')||'&nbsp;';for(const b of $('ktiles').children)b.disabled=got.includes(+b.dataset.t)};paint();
   $('kline').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;got.splice(+b.dataset.u,1);paint()};
   $('ktiles').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||done)return;got.push(+b.dataset.t);paint();if(got.length<want.length)return;done=true;const ok=got.every((i,k)=>tiles[i]===want[k]);$('kline').classList.add(ok?'right':'wrong');after(c,ok)}}
 
-function recall(c){draw(`<p class="ask">Say it in your head</p><div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p>`);
-  go('Show me',()=>{draw(`<p class="ask">Did you know it?</p>${face(c)}`,'<div class="two"><button class="soft" id="kno">Not yet</button><button class="main" id="kyes">Knew it</button></div>');$('kno').onclick=()=>{mark(c,false);next()};$('kyes').onclick=()=>{mark(c,true);next()}})}
+function recall(c){draw(`${ask('Say it in your head')}<div class="pic" aria-hidden="true">${c.pic}</div><p class="mean">${name(c)}</p>`);
+  go('Show me',()=>{draw(`${ask('Did you know it?')}${face(c)}`,'<div class="two"><button class="soft" id="kno">Not yet</button><button class="main" id="kyes">Knew it</button></div>');$('kno').onclick=()=>{mark(c,false);next()};$('kyes').onclick=()=>{mark(c,true);next()}})}
 
 /* Match five words to five meanings. */
-function board(list,then){R.n++;const L=mix(list),M=mix(list);let a=null,hit=0;const miss=new Set;
-  draw(`<p class="ask">Match the pairs</p><div class="pairs" id="kpairs"><div>${L.map(i=>`<button data-w="${i}"><span>${spans(by[i].say)}</span></button>`).join('')}</div><div>${M.map(i=>`<button data-m="${i}"><span>${name(by[i])}</span></button>`).join('')}</div></div><p class="ksay" id="ksay" aria-live="polite">Tap a phrase, then its meaning.</p>`);
-  $('kpairs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const side=b.dataset.w?'w':'m';
+function board(list,then){R.n++;now=null;const L=mix(list),M=mix(list);let a=null,hit=0;const miss=new Set;
+  draw(`${ask('Match the pairs')}<div class="pairs" id="kpairs"><div>${L.map(i=>`<button data-w="${i}"><span>${spans(by[i].say)}</span></button>`).join('')}</div><div>${M.map(i=>`<button data-m="${i}"><span>${name(by[i])}</span></button>`).join('')}</div></div><p class="ksay" id="ksay" aria-live="polite">Tap a phrase, then its meaning.</p>`);$('kear').disabled=true;
+  $('kpairs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const side=b.dataset.w?'w':'m';if(side==='w'){now=b.dataset.w;$('kear').disabled=false}
     if(!a||a===b||a.dataset[side]){a?.classList.remove('on');a=a===b?null:b;a?.classList.add('on');return}
     const x=a;a=null;x.classList.remove('on');const id=x.dataset.w||x.dataset.m,id2=b.dataset.w||b.dataset.m;
     if(id===id2){x.disabled=b.disabled=true;x.classList.add('right');b.classList.add('right');if(++hit===list.length){$('ksay').innerHTML='<b class="good">All matched</b>';
