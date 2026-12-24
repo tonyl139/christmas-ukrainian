@@ -43,10 +43,13 @@ function flipQuiet(){S.quiet=!S.quiet;save();if(S.quiet)player.pause();drawQuiet
 
 /* ---------- screens ---------- */
 let cur=null;
-function show(id){for(const m of['home','cards','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,0);cancelMic()}
+// The home screen keeps its scroll position: after a set, after leaving the app, and if iOS closes it (for 3 hours).
+let homeY=0;history.scrollRestoration='manual';
+const keepY=()=>{if(!$('home').hidden)homeY=scrollY};
+function show(id){keepY();for(const m of['home','cards','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,id==='home'?homeY:0);cancelMic()}
 const spans=(say,miss=[])=>say.split(' ').map((w,i)=>`<span class="${miss[i]?'miss':''}">${w.split('-').map(s=>/^[A-Z]{2,}$/.test(s)?`<em>${s}</em>`:s).join('-')}</span>`).join(' ');
-function home(){Cards.stop();S.pos=null;save();show('home');player.pause();
-  const n=said();
+function home(){Cards.stop();S.pos=null;save();drawHome();show('home');player.pause()}
+function drawHome(){const n=said();
   $('tally').textContent=n?`${n} of ${PHRASES.length} phrases learnt. Each one adds stitches to the star.`:`${PHRASES.length} phrases. Read them, match them, remember them.`;
   const c=Cards.status();$('start').textContent=c.label;$('nextup').textContent=c.due||c.fresh===PHRASES.length?'No sound needed. About 4 minutes.':`Next review in ${Cards.when(c.next)}.`;
   $('sets').innerHTML=SETS.map(([s,t])=>{const k=setSaid(s),m=inSet(s).length;return`<li><button data-set="${s}"><span><b>${t}</b></span><span class="note ${k===m?'full':''}">${k===m?'Done':k?`${k} of ${m} said`:`${m} phrases`}</span><svg class="i note"><use href="#chev"/></svg></button></li>`}).join('')+`<li><button data-set="all"><span><b>Mixed listening quiz</b></span><span class="note">10 questions</span><svg class="i note"><use href="#chev"/></svg></button></li>`;
@@ -138,9 +141,12 @@ $('credit').textContent=CREDIT;
 /* ---------- reading cards (cards.js) ---------- */
 const Cards=makeCards({$,S,save,show,spans,mix,play:id=>play(id+'_f'),sounding:()=>!player.paused&&!player.ended,hush:()=>player.pause(),finished(h,t){const n=said(),c=Cards.status();$('dh').textContent=n===PHRASES.length?'The star is finished':h;$('dp').textContent=`${t} ${n} of ${PHRASES.length} phrases learnt.`;
   $('dgo').textContent=c.due||c.fresh?'Another round':'Match pairs';$('dgo').onclick=()=>{doneFrom=said();c.due||c.fresh?Cards.start():Cards.match()};show('done');sew($('cloth2'),doneFrom,n)}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()}); // refresh what is due
+const leave=()=>{keepY();S.y={y:$('home').hidden?0:homeY,t:Date.now()};save()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else if(!$('home').hidden)drawHome()}); // refresh what is due, without moving the page
+addEventListener('pagehide',leave);
 
 /* iOS may close the app in the background: come back to the same phrase. */
 const pos=S.pos;drawQuiet();home();ro.observe($('cloth1'));ro.observe($('cloth2'));
+if(S.y&&Date.now()-S.y.t<36e5*3)scrollTo(0,homeY=S.y.y);
 if(pos&&Date.now()-pos.t<36e5*3&&inSet(pos.set)[pos.i]){S.pos=pos;startSet(pos.set,pos.i,true)}
 })();
