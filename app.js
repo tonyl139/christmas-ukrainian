@@ -32,6 +32,12 @@ const loadClip=async k=>{const r=await fetch(path(k));if(!r.ok)throw 0;clip[k]=U
 const session=t=>{try{navigator.audioSession.type=t}catch{}};
 const play=(k,src)=>{session('playback');player.pause();player.src=src||clip[k]||path(k);player.play().catch(()=>{})};
 
+// Quiet mode: nothing plays unless you tap Listen, and the quiz shows the syllables instead of playing them.
+const auto=k=>{if(!S.quiet)play(k)};
+function drawQuiet(){for(const b of document.querySelectorAll('[data-quiet]')){b.setAttribute(b.id?'aria-checked':'aria-pressed',!!S.quiet);if(!b.id)b.querySelector('use').setAttribute('href',S.quiet?'#mute':'#spk')}
+  $('qh').textContent=S.quiet?'What does this mean?':'What did you hear?';$('again').hidden=!!S.quiet;$('qsay').hidden=!S.quiet}
+function flipQuiet(){S.quiet=!S.quiet;save();if(S.quiet)player.pause();drawQuiet();if(!$('speak').hidden&&!live&&!$('res').querySelector('b'))idle()}
+
 /* ---------- screens ---------- */
 let cur=null;
 function show(id){for(const m of['home','speak','quiz','done'])$(m).hidden=m!==id;scrollTo(0,0);cancelMic()}
@@ -44,17 +50,17 @@ function home(){S.pos=null;save();show('home');player.pause();
   sew($('cloth1'),n,n)}
 $('book').innerHTML=SETS.map(([s,t])=>`<h3>${t}</h3>`+inSet(s).map(p=>`<button data-play="${p.id}"><span><b>${p.en}</b>${p.say}</span><svg class="i"><use href="#spk"/></svg></button>`).join('')).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.play)play(b.dataset.play+'_f');else if(b.dataset.set)b.dataset.set==='all'?startQuiz('all'):startSet(b.dataset.set);else if('home'in b.dataset)home()});
+  if(b.dataset.play)play(b.dataset.play+'_f');else if(b.dataset.set)b.dataset.set==='all'?startQuiz('all'):startSet(b.dataset.set);else if('home'in b.dataset)home();else if('quiet'in b.dataset)flipQuiet()});
 
 /* ---------- speaking ---------- */
 function startSet(s,i=0,quiet){doneFrom=quiet?(S.pos?.from??said()):said();cur={set:s,list:inSet(s),i};show('speak');card(quiet)}
 function card(quiet){const p=cur.list[cur.i];cancelMic();S.pos={set:cur.set,i:cur.i,from:doneFrom,t:Date.now()};save();
   $('en').textContent=p.en;$('say').innerHTML=spans(p.say);$('when').textContent=p.when;$('tip').textContent=p.tip;
   $('sp').style.transform=`scaleX(${cur.i/cur.list.length})`;$('sc').textContent=`${cur.i+1} of ${cur.list.length}`;
-  mineURL=null;$('mine').hidden=true;$('gap').hidden=false;setNext(false);idle();if(!quiet)play(p.id+'_f')}
+  mineURL=null;$('mine').hidden=true;$('gap').hidden=false;setNext(false);idle();if(!quiet)auto(p.id+'_f')}
 const setNext=ok=>{$('next').textContent=ok?'Next':'Skip';$('next').classList.toggle('go',ok)};
 const msg=(b,t='',c='')=>{$('res').innerHTML='';if(b){const e=document.createElement('b');e.textContent=b;e.className=c;$('res').append(e)}if(t){const e=document.createElement('span');e.className='note';e.textContent=t;$('res').append(e)}};
-const idle=()=>blocked?selfCheck():msg('','Listen, then tap the mic and say it.');
+const idle=()=>blocked?selfCheck():msg('',S.quiet?'Quiet mode: read it in your head. Tap Listen for sound.':'Listen, then tap the mic and say it.');
 $('play').onclick=()=>{cancelMic();play(cur.list[cur.i].id+'_f')};$('slow').onclick=()=>{cancelMic();play(cur.list[cur.i].id+'_s')};
 $('next').onclick=()=>{if(++cur.i<cur.list.length)card();else startQuiz(cur.set)};
 $('mine').onclick=()=>mineURL&&play('',mineURL);
@@ -106,12 +112,12 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 let q;function startQuiz(s){if(s==='all')doneFrom=said();q={set:s,list:mix(s==='all'?PHRASES:inSet(s)).slice(0,10),i:0,first:0,tries:{}};q.total=q.list.length;S.pos=null;save();show('quiz');ask()}
 function ask(){const p=q.list[q.i],o=mix([p,...mix([...mix(PHRASES.filter(x=>x.set===p.set&&x!==p)).slice(0,2),...mix(PHRASES.filter(x=>x.set!==p.set))].slice(0,3))]);
   $('qp').style.transform=`scaleX(${q.i/q.list.length})`;$('qc').textContent=`${q.i+1} of ${q.list.length}`;$('ans').innerHTML='';$('qnext').style.visibility='hidden';
-  $('opts').innerHTML=o.map(x=>`<button data-o="${x.id}">${x.en}</button>`).join('');voice=p.id+(q.tries[p.id]?'_s':'_m');play(voice)}
+  $('opts').innerHTML=o.map(x=>`<button data-o="${x.id}">${x.en}</button>`).join('');voice=p.id+(q.tries[p.id]?'_s':'_m');$('qsay').innerHTML=spans(p.say);drawQuiet();auto(voice)}
 let voice='';$('again').onclick=()=>play(voice);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const p=q.list[q.i],ok=b.dataset.o===p.id;
   for(const x of $('opts').children){x.disabled=true;x.classList.add(x.dataset.o===p.id?'right':x===b?'wrong':'off')}
-  if(ok){if(!q.tries[p.id])q.first++}else{if(!q.tries[p.id])q.list.push(p);play(p.id+'_s')}q.tries[p.id]=(q.tries[p.id]||0)+1;
-  $('ans').innerHTML=`<b>${p.say}</b><br><span class="note">${ok?'Right.':q.tries[p.id]>1?'That was it, slowly.':'You’ll hear this one again.'}</span>`;$('qp').style.transform=`scaleX(${(q.i+1)/q.list.length})`;$('qnext').style.visibility=''};
+  if(ok){if(!q.tries[p.id])q.first++}else{if(!q.tries[p.id])q.list.push(p);auto(p.id+'_s')}q.tries[p.id]=(q.tries[p.id]||0)+1;
+  $('ans').innerHTML=`<b>${p.say}</b><br><span class="note">${ok?'Right.':q.tries[p.id]>1?S.quiet?'That was the answer.':'That was it, slowly.':'This one will come up again.'}</span>`;$('qp').style.transform=`scaleX(${(q.i+1)/q.list.length})`;$('qnext').style.visibility=''};
 $('qnext').onclick=()=>{if(++q.i<q.list.length)ask();else finish()};
 function finish(){player.pause();const all=q.set==='all',n=said(),nx=SETS.find(([s])=>s!==q.set&&setSaid(s)<inSet(s).length);
   $('dh').textContent=n===PHRASES.length?'The star is finished':all?'Quiz done':`${SETS.find(x=>x[0]===q.set)[1]}: done`;
@@ -128,6 +134,6 @@ if('serviceWorker'in navigator){(async()=>{try{const home=navigator.standalone==
 $('credit').textContent=CREDIT;
 
 /* iOS may close the app in the background: come back to the same phrase. */
-const pos=S.pos;home();ro.observe($('cloth1'));ro.observe($('cloth2'));
+const pos=S.pos;drawQuiet();home();ro.observe($('cloth1'));ro.observe($('cloth2'));
 if(pos&&Date.now()-pos.t<36e5*3&&inSet(pos.set)[pos.i]){S.pos=pos;startSet(pos.set,pos.i,true)}
 })();

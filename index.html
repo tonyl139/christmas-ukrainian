@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="app.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
 <symbol id="micr" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
 <symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -22,12 +23,13 @@
   <div class="wrap top"><h1>Christmas Ukrainian</h1><p id="tally"></p><p id="off" aria-live="polite">&nbsp;</p><button class="main" id="start"></button></div></header>
  <div class="wrap">
   <ul class="sets" id="sets"></ul>
+  <button class="quiet" id="quietrow" data-quiet role="switch"><span><b>Quiet mode</b><span class="note">Phrases don’t play by themselves</span></span><i class="sw"></i></button>
   <section class="book"><h2>Phrasebook</h2><p class="note">Tap any phrase to hear it. The syllables in capitals are the loud ones.</p><div id="book"></div><p class="credit" id="credit"></p></section>
  </div>
 </main>
 
 <main id="speak" hidden><div class="wrap screen">
- <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="sp"></i></div><span class="count" id="sc"></span></div>
+ <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="sp"></i></div><span class="count" id="sc"></span><button data-quiet class="qb" aria-label="Quiet mode"><svg class="i"><use href="#spk"/></svg></button></div>
  <div class="mid"><p class="en" id="en"></p><p class="say" id="say"></p><p class="when" id="when"></p><p class="tip note" id="tip"></p>
   <div class="hear"><button class="soft" id="play"><svg class="i"><use href="#spk"/></svg>Listen</button><button class="soft" id="slow">Slower</button></div></div>
  <div class="res" id="res" aria-live="polite"></div>
@@ -35,8 +37,8 @@
 </div></main>
 
 <main id="quiz" hidden><div class="wrap screen">
- <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="qp"></i></div><span class="count" id="qc"></span></div>
- <div class="mid"><h2>What did you hear?</h2><button class="big" id="again" aria-label="Play it again"><svg class="i"><use href="#spk"/></svg></button><div class="opts" id="opts"></div><div class="ans" id="ans" aria-live="polite"></div></div>
+ <div class="bar"><button data-home aria-label="Back to all sets"><svg class="i"><use href="#back"/></svg></button><div class="prog"><i id="qp"></i></div><span class="count" id="qc"></span><button data-quiet class="qb" aria-label="Quiet mode"><svg class="i"><use href="#spk"/></svg></button></div>
+ <div class="mid"><h2 id="qh">What did you hear?</h2><p class="say" id="qsay" hidden></p><button class="big" id="again" aria-label="Play it again"><svg class="i"><use href="#spk"/></svg></button><div class="opts" id="opts"></div><div class="ans" id="ans" aria-live="polite"></div></div>
  <button class="main" id="qnext">Next</button>
 </div></main>
 
